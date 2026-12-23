@@ -1,0 +1,25 @@
+{
+  "user_id": "demo-01",
+  "features": {
+    "duration": 30,
+    "credit_amount": 5234,
+    "installment_commitment": 4,
+    "residence_since": 2,
+    "age": 28,
+    "existing_credits": 2,
+    "num_dependents": 1,
+    "checking_status": "0<=X<200",
+    "credit_history": "critical/other existing credit",
+    "purpose": "new car",
+    "savings_status": "<100",
+    "employment": "unemployed",
+    "personal_status": "male mar/wid",
+    "other_parties": "none",
+    "property_magnitude": "car",
+    "other_payment_plans": "none",
+    "housing": "own",
+    "job": "high qualif/self emp/mgmt",
+    "own_telephone": "none",
+    "foreign_worker": "yes"
+  }
+}
