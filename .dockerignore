@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!requirements.txt
+!src/
+!src/*.py
+!app.py
+!scripts/
+!scripts/*.py
+!dags/
+!dags/*.py
+!tests/
+!tests/*.py
+!assets/
+!assets/credit-g-openml-cache.zip

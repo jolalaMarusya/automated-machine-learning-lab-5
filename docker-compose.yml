@@ -1,0 +1,186 @@
+name: lab5-credit
+
+x-environment: &lab-env
+  MLFLOW_TRACKING_URI: ${MLFLOW_TRACKING_URI:-http://mlflow:5000}
+  MODEL_NAME: ${MODEL_NAME:-credit_scoring_model}
+  RANDOM_STATE: ${RANDOM_STATE:-42}
+  DEFAULT_SCENARIO: ${DEFAULT_SCENARIO:-normal}
+  PSI_THRESHOLD: ${PSI_THRESHOLD:-0.2}
+  PSI_BINS: ${PSI_BINS:-5}
+  CV_FOLDS: ${CV_FOLDS:-3}
+  DATA_DIR: ${DATA_DIR:-/state/data}
+  MODELS_DIR: ${MODELS_DIR:-/state/models}
+  LOGS_DIR: ${LOGS_DIR:-/state/logs}
+  REPORTS_DIR: ${REPORTS_DIR:-/project/reports}
+  VAL_MIN_F1: ${VAL_MIN_F1:-0.70}
+  VAL_MAX_F1_DROP: ${VAL_MAX_F1_DROP:-0.08}
+  VAL_MIN_AUC: ${VAL_MIN_AUC:-0.60}
+  AB_TRAFFIC_PERCENT: ${AB_TRAFFIC_PERCENT:-0}
+  AB_TEST_PERCENT: ${AB_TEST_PERCENT:-50}
+  AB_ALPHA: ${AB_ALPHA:-0.05}
+  AB_MIN_PER_GROUP: ${AB_MIN_PER_GROUP:-40}
+  AB_MAX_BAD_RECALL_DROP: ${AB_MAX_BAD_RECALL_DROP:-0.05}
+  AB_MAX_BAD_APPROVAL_SHARE_INCREASE: ${AB_MAX_BAD_APPROVAL_SHARE_INCREASE:-0.05}
+  MODEL_CACHE_TTL_SEC: ${MODEL_CACHE_TTL_SEC:-3}
+  GIT_COMMIT: ${GIT_COMMIT:-}
+  AIRFLOW_API_URL: http://airflow-webserver:8080/api/v1
+  AIRFLOW_USER: ${AIRFLOW_USER:-lab5}
+  AIRFLOW_PASSWORD: ${AIRFLOW_PASSWORD:-lab5}
+
+x-storage: &shared-storage
+  - lab-data:${DATA_DIR:-/state/data}
+  - lab-models:${MODELS_DIR:-/state/models}
+  - lab-logs:${LOGS_DIR:-/state/logs}
+  - ./reports:${REPORTS_DIR:-/project/reports}
+
+x-lab: &lab
+  image: lab5-credit-ml:local
+  pull_policy: never
+  environment: *lab-env
+  init: true
+
+x-airflow: &airflow
+  image: lab5-credit-airflow:local
+  pull_policy: never
+  init: true
+  environment:
+    <<: *lab-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__DAGS_FOLDER: /project/dags
+    AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "False"
+    AIRFLOW__CORE__PARALLELISM: "2"
+    AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: "1"
+    AIRFLOW__SCHEDULER__PARSING_PROCESSES: "1"
+    AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL: "30"
+    AIRFLOW__WEBSERVER__WORKERS: "1"
+    AIRFLOW__WEBSERVER__SECRET_KEY: lab5-local-webserver-key
+    AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${AIRFLOW_DB_PASSWORD:-airflow_demo}@postgres/airflow
+  volumes:
+    - airflow-logs:/opt/airflow/logs
+
+services:
+  postgres:
+    image: postgres:16.11-alpine
+    environment:
+      POSTGRES_DB: airflow
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: ${AIRFLOW_DB_PASSWORD:-airflow_demo}
+    volumes:
+      - airflow-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow", "-d", "airflow"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  mlflow:
+    <<: *lab
+    build:
+      context: .
+      target: lab
+    command:
+      - mlflow
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --workers
+      - "1"
+      - --backend-store-uri
+      - sqlite:////state/mlflow/tracking.db
+      - --serve-artifacts
+      - --artifacts-destination
+      - /state/mlflow/artifacts
+    ports:
+      - "127.0.0.1:${MLFLOW_PORT:-5005}:5000"
+    volumes:
+      - mlflow-store:/state/mlflow
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  bootstrap:
+    <<: *lab
+    command: ["python", "-m", "src.initialize_model"]
+    volumes: *shared-storage
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
+  airflow-init:
+    <<: *airflow
+    build:
+      context: .
+      target: airflow
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        airflow db migrate
+        if ! airflow users list --output json | python -c 'import json, os, sys; sys.exit(not any(u["username"] == os.environ["AIRFLOW_USER"] for u in json.load(sys.stdin)))'; then
+          airflow users create --username "$$AIRFLOW_USER" --password "$$AIRFLOW_PASSWORD" --firstname Lab --lastname Five --role Admin --email lab5@example.invalid
+        fi
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  airflow-webserver:
+    <<: *airflow
+    command: ["airflow", "webserver", "--port", "8080"]
+    ports:
+      - "127.0.0.1:${AIRFLOW_PORT:-8085}:8080"
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  airflow-scheduler:
+    <<: *airflow
+    command: ["airflow", "scheduler"]
+    volumes:
+      - airflow-logs:/opt/airflow/logs
+      - lab-data:${DATA_DIR:-/state/data}
+      - lab-models:${MODELS_DIR:-/state/models}
+      - lab-logs:${LOGS_DIR:-/state/logs}
+      - ./reports:${REPORTS_DIR:-/project/reports}
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+      bootstrap:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "airflow", "jobs", "check", "--job-type", "SchedulerJob", "--local"]
+      interval: 15s
+      timeout: 10s
+      retries: 15
+
+  api:
+    <<: *lab
+    command: ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "1", "--threads", "4", "app:create_app()"]
+    ports:
+      - "127.0.0.1:${API_PORT:-8005}:8000"
+    volumes: *shared-storage
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  airflow-db:
+  airflow-logs:
+  lab-data:
+  lab-models:
+  lab-logs:
+  mlflow-store:
