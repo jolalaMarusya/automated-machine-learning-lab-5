@@ -1,0 +1,80 @@
+[
+  {
+    "configured": {
+      "A": 50,
+      "B": 50
+    },
+    "effective": {
+      "A": 50,
+      "B": 50
+    },
+    "predictions": [
+      {
+        "user_id": "traffic-probe-0",
+        "experiment_id": null,
+        "group": "A",
+        "model_version": "1",
+        "predicted_class": "bad",
+        "probability_good": 0.2597691880902711,
+        "request_id": "5c3fcdb1-7481-4214-967d-923fe2ccd6ff"
+      },
+      {
+        "user_id": "traffic-probe-4",
+        "experiment_id": null,
+        "group": "B",
+        "model_version": "2",
+        "predicted_class": "good",
+        "probability_good": 0.65,
+        "request_id": "8017e7bb-b49b-40f5-b06d-da4469f6214e"
+      },
+      {
+        "user_id": "traffic-probe-5",
+        "experiment_id": null,
+        "group": "B",
+        "model_version": "2",
+        "predicted_class": "good",
+        "probability_good": 0.52,
+        "request_id": "7b990c2b-6916-4cdd-99ed-d38bd51848cb"
+      }
+    ]
+  },
+  {
+    "configured": {
+      "A": 70,
+      "B": 30
+    },
+    "effective": {
+      "A": 70,
+      "B": 30
+    },
+    "predictions": [
+      {
+        "user_id": "traffic-probe-0",
+        "experiment_id": null,
+        "group": "A",
+        "model_version": "1",
+        "predicted_class": "bad",
+        "probability_good": 0.2597691880902711,
+        "request_id": "cd23931c-1513-4648-94f7-891080e3d5c3"
+      },
+      {
+        "user_id": "traffic-probe-4",
+        "experiment_id": null,
+        "group": "A",
+        "model_version": "1",
+        "predicted_class": "good",
+        "probability_good": 0.9630896768151139,
+        "request_id": "0032e129-9d7c-4e12-99d6-88f11c1ac0ca"
+      },
+      {
+        "user_id": "traffic-probe-5",
+        "experiment_id": null,
+        "group": "B",
+        "model_version": "2",
+        "predicted_class": "good",
+        "probability_good": 0.52,
+        "request_id": "0d0fe478-989f-4196-9ed6-734a61b4f70c"
+      }
+    ]
+  }
+]

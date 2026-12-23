@@ -1,0 +1,5 @@
+algorithm,Model,Accuracy,AUC,Recall,Prec.,F1,Kappa,MCC,TT (Sec)
+rf,Random Forest Classifier,0.7366,0.7442,0.9542,0.7502,0.8398,0.1526,0.1931,0.1167
+lr,Logistic Regression,0.737,0.732,0.8821,0.7822,0.8291,0.2675,0.2781,0.17
+et,Extra Trees Classifier,0.7106,0.7306,0.8909,0.7539,0.8166,0.1514,0.1652,0.14
+dt,Decision Tree Classifier,0.6515,0.5529,0.7725,0.752,0.7605,0.1123,0.1169,0.0833

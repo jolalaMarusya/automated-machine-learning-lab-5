@@ -1,0 +1,12 @@
+{
+  "batch_sha256": "b465ab3a019b68e45513962cfec6705e64321a84bfe3a147a174d8a1d9552fd4",
+  "data_layout_sha256": "06d4903a3448229e5b88d3a9ca4cb9816d3beecd2d03da5555f4252f261b2fac",
+  "algorithm_id": "rf",
+  "algorithm": "RandomForestClassifier",
+  "cv_f1": 0.8398,
+  "cv_folds": 3,
+  "training_rows": 190,
+  "cv_pool_rows": 152,
+  "model_file": "/state/models/credit_scoring_model/batches/b465ab3a019b68e45513962cfec6705e64321a84bfe3a147a174d8a1d9552fd4/best_model.pkl",
+  "run_id": "c0f1899c2e7144e39a588db79848e293"
+}

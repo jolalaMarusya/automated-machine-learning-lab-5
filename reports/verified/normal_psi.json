@@ -1,0 +1,36 @@
+{
+  "scenario": "normal",
+  "rows": 100,
+  "batch_sha256": "17e19b565a7cba46e1189294cab8c14ec2c7d1fc0ef53f1add28c217b6d41c4a",
+  "data_layout_sha256": "06d4903a3448229e5b88d3a9ca4cb9816d3beecd2d03da5555f4252f261b2fac",
+  "threshold": 0.2,
+  "features": {
+    "age": {
+      "psi": 0.0673179492111961,
+      "inner_edges": [
+        26.0,
+        31.0,
+        35.0,
+        42.0
+      ],
+      "reference_counts": [
+        54,
+        64,
+        40,
+        76,
+        66
+      ],
+      "current_counts": [
+        14,
+        25,
+        18,
+        17,
+        26
+      ],
+      "reference_mean": 35.04666666666667,
+      "current_mean": 36.26
+    }
+  },
+  "triggered": [],
+  "drift": false
+}

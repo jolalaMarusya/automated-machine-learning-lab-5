@@ -1,0 +1,72 @@
+{
+  "source": "https://www.openml.org/d/31",
+  "rows": 1000,
+  "random_state": 42,
+  "positive_class": "good",
+  "features": {
+    "numeric": [
+      "duration",
+      "credit_amount",
+      "installment_commitment",
+      "residence_since",
+      "age",
+      "existing_credits",
+      "num_dependents"
+    ],
+    "categorical": [
+      "checking_status",
+      "credit_history",
+      "purpose",
+      "savings_status",
+      "employment",
+      "personal_status",
+      "other_parties",
+      "property_magnitude",
+      "other_payment_plans",
+      "housing",
+      "job",
+      "own_telephone",
+      "foreign_worker"
+    ]
+  },
+  "source_sha256": "9479dac1fecb7b8bc671216453e25971e1ab7700418a544879e0dbce5bf5e443",
+  "splits": {
+    "reference": {
+      "rows": 300,
+      "good": 210,
+      "sha256": "355d1d0f0246638a769e06710b4f4a039df7b3971b0679dc2124abc8ccde2ebc",
+      "age_mean": 35.04666666666667
+    },
+    "current_normal": {
+      "rows": 100,
+      "good": 70,
+      "sha256": "17e19b565a7cba46e1189294cab8c14ec2c7d1fc0ef53f1add28c217b6d41c4a",
+      "age_mean": 36.26
+    },
+    "current_drift": {
+      "rows": 190,
+      "good": 138,
+      "sha256": "b465ab3a019b68e45513962cfec6705e64321a84bfe3a147a174d8a1d9552fd4",
+      "age_mean": 39.77894736842105
+    },
+    "validation": {
+      "rows": 100,
+      "good": 70,
+      "sha256": "08fcada37cfecc74c2ad9e76adfd2744b124bcb2f74a7071b7bb8e15e810aa54",
+      "age_mean": 38.02
+    },
+    "ab_test": {
+      "rows": 200,
+      "good": 140,
+      "sha256": "c4b6355342dd5c9965fb15f6812171f12481b95fcead2e6f7fb86bd8bff81a09",
+      "age_mean": 36.185
+    },
+    "reserve": {
+      "rows": 110,
+      "good": 72,
+      "sha256": "a9dffd7e01d72e91caf5f9702daa5cb8d4157c487ae1d5bf5591e08d648d8f16",
+      "age_mean": 25.536363636363635
+    }
+  },
+  "layout_sha256": "06d4903a3448229e5b88d3a9ca4cb9816d3beecd2d03da5555f4252f261b2fac"
+}

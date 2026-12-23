@@ -1,0 +1,119 @@
+{
+  "experiment_id": "lab5-credit-ab",
+  "version_a": "1",
+  "version_b": "2",
+  "b_percent": 50,
+  "data_sha256": "c4b6355342dd5c9965fb15f6812171f12481b95fcead2e6f7fb86bd8bff81a09",
+  "expected_n": 200,
+  "state": "complete",
+  "started_at": "2026-12-14T18:23:13.075498+00:00",
+  "finished_at": "2026-12-14T18:23:18.366898+00:00",
+  "policy": {
+    "alpha": 0.05,
+    "min_per_group": 40,
+    "max_bad_recall_drop": 0.05,
+    "max_bad_approval_share_increase": 0.05
+  },
+  "groups": {
+    "A": {
+      "accuracy": 0.7254901960784313,
+      "precision": 0.7763157894736842,
+      "recall": 0.8428571428571429,
+      "f1": 0.8082191780821918,
+      "roc_auc": 0.7982142857142858,
+      "confusion_matrix": [
+        [
+          15,
+          17
+        ],
+        [
+          11,
+          59
+        ]
+      ],
+      "requests": 102,
+      "approval_rate": 0.7450980392156863,
+      "correct_rate": 0.7254901960784313,
+      "false_approval_rate_bad": 0.53125,
+      "bad_recall": 0.46875,
+      "bad_share_of_approvals": 0.2236842105263158,
+      "accuracy_ci": [
+        0.6318943708450752,
+        0.8027179305398532
+      ],
+      "bad_recall_ci": [
+        0.30869387108068835,
+        0.6355048288102536
+      ],
+      "latency_mean_ms": 4.3613047843154185,
+      "latency_p95_ms": 5.766758649969005
+    },
+    "B": {
+      "accuracy": 0.7040816326530612,
+      "precision": 0.7303370786516854,
+      "recall": 0.9285714285714286,
+      "f1": 0.8176100628930818,
+      "roc_auc": 0.6872448979591838,
+      "confusion_matrix": [
+        [
+          4,
+          24
+        ],
+        [
+          5,
+          65
+        ]
+      ],
+      "requests": 98,
+      "approval_rate": 0.9081632653061225,
+      "correct_rate": 0.7040816326530612,
+      "false_approval_rate_bad": 0.8571428571428571,
+      "bad_recall": 0.14285714285714285,
+      "bad_share_of_approvals": 0.2696629213483146,
+      "accuracy_ci": [
+        0.6073991576853616,
+        0.785368193285381
+      ],
+      "bad_recall_ci": [
+        0.05699005319749392,
+        0.31489802163525293
+      ],
+      "latency_mean_ms": 35.290887785715675,
+      "latency_p95_ms": 47.84034825000276
+    }
+  },
+  "technical_errors": 0,
+  "accuracy_test": {
+    "method": "chi_square",
+    "p_value": 0.7374123925148114,
+    "difference_b_minus_a": -0.02140856342537012,
+    "difference_ci": [
+      -0.1451487102489607,
+      0.10255789752493995
+    ],
+    "observed_counts": [
+      [
+        74,
+        28
+      ],
+      [
+        69,
+        29
+      ]
+    ],
+    "expected_counts": [
+      [
+        72.93,
+        29.07
+      ],
+      [
+        70.07,
+        27.93
+      ]
+    ]
+  },
+  "latency_test": {
+    "method": "welch_t",
+    "p_value": 1.3562684917074884e-71
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "data_layout_sha256": "06d4903a3448229e5b88d3a9ca4cb9816d3beecd2d03da5555f4252f261b2fac",
+  "algorithm": "LogisticRegression",
+  "training_rows": 300,
+  "validation_rows": 100,
+  "validation": {
+    "accuracy": 0.76,
+    "precision": 0.7804878048780488,
+    "recall": 0.9142857142857143,
+    "f1": 0.8421052631578947,
+    "roc_auc": 0.7419047619047618,
+    "confusion_matrix": [
+      [
+        12,
+        18
+      ],
+      [
+        6,
+        64
+      ]
+    ]
+  },
+  "run_id": "c22c473833294645afd0a6cbaddd50bf",
+  "version": "1",
+  "stage": "Production"
+}

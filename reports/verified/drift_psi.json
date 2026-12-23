@@ -1,0 +1,38 @@
+{
+  "scenario": "drift",
+  "rows": 190,
+  "batch_sha256": "b465ab3a019b68e45513962cfec6705e64321a84bfe3a147a174d8a1d9552fd4",
+  "data_layout_sha256": "06d4903a3448229e5b88d3a9ca4cb9816d3beecd2d03da5555f4252f261b2fac",
+  "threshold": 0.2,
+  "features": {
+    "age": {
+      "psi": 0.30627564945014446,
+      "inner_edges": [
+        26.0,
+        31.0,
+        35.0,
+        42.0
+      ],
+      "reference_counts": [
+        54,
+        64,
+        40,
+        76,
+        66
+      ],
+      "current_counts": [
+        18,
+        14,
+        39,
+        48,
+        71
+      ],
+      "reference_mean": 35.04666666666667,
+      "current_mean": 39.77894736842105
+    }
+  },
+  "triggered": [
+    "age"
+  ],
+  "drift": true
+}

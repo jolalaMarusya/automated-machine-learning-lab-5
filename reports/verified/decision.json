@@ -1,0 +1,27 @@
+{
+  "experiment_id": "lab5-credit-ab",
+  "decision": "retain",
+  "reasons": [
+    "bad_recall_below_guardrail",
+    "accuracy_improvement_not_confirmed"
+  ],
+  "evaluated_versions": {
+    "A": "1",
+    "B": "2"
+  },
+  "policy": {
+    "alpha": 0.05,
+    "min_per_group": 40,
+    "max_bad_recall_drop": 0.05,
+    "max_bad_approval_share_increase": 0.05
+  },
+  "registry_before": {
+    "Production": "1",
+    "Staging": "2"
+  },
+  "applied": "retained",
+  "registry_after": {
+    "Production": "1",
+    "Staging": "2"
+  }
+}

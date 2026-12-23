@@ -1,0 +1,128 @@
+{
+  "environment": "macOS Apple Silicon, Docker Desktop Linux arm64",
+  "airflow_import_errors": [],
+  "daily_schedule": "{'__type': 'CronExpression', 'value': '@daily'}",
+  "automatic_run_success": [
+    "scheduled__2026-12-13T00:00:00+00:00"
+  ],
+  "manual_runs": {
+    "normal": "lab5-normal-06d4903a3448",
+    "drift": "lab5-drift-06d4903a3448"
+  },
+  "normal_retraining_skipped": true,
+  "same_batch_repeat": {
+    "run_id": "lab5-drift-duplicate-check",
+    "decision": "already_processed",
+    "task_states": {
+      "detect_drift": "success",
+      "load_current": "success",
+      "train_candidate": "skipped",
+      "branch_on_drift": "success",
+      "validate_candidate": "skipped",
+      "skip_retraining": "success",
+      "register_candidate": "skipped",
+      "reject_candidate": "skipped",
+      "stage_candidate": "skipped"
+    }
+  },
+  "registry_versions": {
+    "Production": "1",
+    "Staging": "2"
+  },
+  "pycaret_comparison_runs": {
+    "Decision Tree Classifier": {
+      "metrics": [
+        "AUC",
+        "Accuracy",
+        "F1",
+        "Kappa",
+        "MCC",
+        "Prec.",
+        "Recall",
+        "TT"
+      ],
+      "parameters": 13
+    },
+    "Extra Trees Classifier": {
+      "metrics": [
+        "AUC",
+        "Accuracy",
+        "F1",
+        "Kappa",
+        "MCC",
+        "Prec.",
+        "Recall",
+        "TT"
+      ],
+      "parameters": 19
+    },
+    "Logistic Regression": {
+      "metrics": [
+        "AUC",
+        "Accuracy",
+        "F1",
+        "Kappa",
+        "MCC",
+        "Prec.",
+        "Recall",
+        "TT"
+      ],
+      "parameters": 15
+    },
+    "Random Forest Classifier": {
+      "metrics": [
+        "AUC",
+        "Accuracy",
+        "F1",
+        "Kappa",
+        "MCC",
+        "Prec.",
+        "Recall",
+        "TT"
+      ],
+      "parameters": 19
+    }
+  },
+  "metrics_in_mlflow": [
+    "cv_f1",
+    "validation_accuracy",
+    "validation_f1",
+    "validation_precision",
+    "validation_recall",
+    "validation_roc_auc"
+  ],
+  "api_experiment": {
+    "observations": 200,
+    "unique_users": 200,
+    "labeled": 200,
+    "errors": 0
+  },
+  "probe_traffic": [
+    {
+      "A": 50,
+      "B": 50
+    },
+    {
+      "A": 70,
+      "B": 30
+    }
+  ],
+  "serving_after_experiment": {
+    "active_experiment": null,
+    "configured_traffic_percent": {
+      "A": 100,
+      "B": 0
+    },
+    "effective_traffic_percent": {
+      "A": 100,
+      "B": 0
+    },
+    "model_name": "credit_scoring_model",
+    "versions": {
+      "A": "1",
+      "B": "2"
+    }
+  },
+  "pytest": "7 passed; both outcomes exercised against an isolated MLflow SQLite registry",
+  "pip_check": "No broken requirements found in either Python environment"
+}
